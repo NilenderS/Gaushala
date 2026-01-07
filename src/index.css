@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700;800&display=swap');
+
+/* Surbhi Krishi Sansthan Design System
+   Earthy, organic color palette with Apple-style minimalism
+   All colors in HSL format */
+
+@layer base {
+  :root {
+    /* Creamy white backgrounds */
+    --background: 45 30% 97%;
+    --foreground: 150 35% 15%;
+
+    /* Card surfaces - slightly warmer */
+    --card: 45 25% 95%;
+    --card-foreground: 150 35% 15%;
+
+    /* Popover surfaces */
+    --popover: 45 30% 97%;
+    --popover-foreground: 150 35% 15%;
+
+    /* Primary - Deep Forest Green */
+    --primary: 145 45% 22%;
+    --primary-foreground: 45 30% 97%;
+
+    /* Secondary - Soft Sage */
+    --secondary: 140 20% 88%;
+    --secondary-foreground: 145 40% 20%;
+
+    /* Muted - Warm Gray-Green */
+    --muted: 140 12% 90%;
+    --muted-foreground: 145 15% 40%;
+
+    /* Accent - Rich Terracotta */
+    --accent: 25 55% 45%;
+    --accent-foreground: 45 30% 97%;
+
+    /* Utility colors */
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 45 30% 97%;
+
+    --border: 140 15% 85%;
+    --input: 140 15% 85%;
+    --ring: 145 45% 22%;
+
+    --radius: 1rem;
+
+    /* Custom design tokens */
+    --earth-brown: 30 40% 30%;
+    --forest-deep: 150 50% 12%;
+    --sage-light: 140 25% 92%;
+    --cream: 45 35% 95%;
+    --gold-warm: 40 70% 50%;
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(180deg, hsl(var(--forest-deep) / 0.7) 0%, hsl(var(--primary) / 0.4) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(var(--card)) 0%, hsl(var(--sage-light)) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(var(--primary) / 0.1);
+    --shadow-lifted: 0 20px 40px -12px hsl(var(--primary) / 0.15);
+    --shadow-glow: 0 0 40px hsl(var(--primary) / 0.2);
+
+    /* Glass effect */
+    --glass-bg: hsl(var(--background) / 0.75);
+    --glass-border: hsl(var(--border) / 0.5);
+
+    /* Sidebar (keeping defaults) */
+    --sidebar-background: 140 20% 96%;
+    --sidebar-foreground: 150 35% 15%;
+    --sidebar-primary: 145 45% 22%;
+    --sidebar-primary-foreground: 45 30% 97%;
+    --sidebar-accent: 140 25% 92%;
+    --sidebar-accent-foreground: 145 40% 20%;
+    --sidebar-border: 140 15% 85%;
+    --sidebar-ring: 145 45% 22%;
+  }
+
+  .dark {
+    --background: 150 30% 8%;
+    --foreground: 45 25% 92%;
+
+    --card: 150 25% 12%;
+    --card-foreground: 45 25% 92%;
+
+    --popover: 150 30% 8%;
+    --popover-foreground: 45 25% 92%;
+
+    --primary: 145 40% 55%;
+    --primary-foreground: 150 30% 8%;
+
+    --secondary: 145 20% 18%;
+    --secondary-foreground: 45 25% 92%;
+
+    --muted: 145 15% 20%;
+    --muted-foreground: 140 15% 65%;
+
+    --accent: 25 50% 55%;
+    --accent-foreground: 150 30% 8%;
+
+    --destructive: 0 55% 45%;
+    --destructive-foreground: 45 25% 92%;
+
+    --border: 145 20% 18%;
+    --input: 145 20% 18%;
+    --ring: 145 40% 55%;
+
+    --forest-deep: 150 40% 5%;
+    --sage-light: 145 15% 18%;
+    --cream: 45 20% 15%;
+    --gold-warm: 40 60% 45%;
+
+    --glass-bg: hsl(var(--background) / 0.8);
+    --glass-border: hsl(var(--border) / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Noto Sans Devanagari', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  /* Glassmorphism */
+  .glass {
+    @apply backdrop-blur-xl border;
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+  }
+
+  /* Text gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-accent);
+  }
+
+  /* Card hover effect */
+  .card-hover {
+    @apply transition-all duration-500 ease-out;
+  }
+  
+  .card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lifted);
+  }
+
+  /* Section spacing */
+  .section-padding {
+    @apply py-20 md:py-32 px-6 md:px-12;
+  }
+
+  /* Hero overlay */
+  .hero-overlay {
+    background: var(--gradient-hero);
+  }
+}
+
+@layer utilities {
+  /* Smooth reveal animation */
+  .reveal-up {
+    @apply opacity-0 translate-y-8;
+  }
+
+  .reveal-up.revealed {
+    @apply opacity-100 translate-y-0;
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+}
